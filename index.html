@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOD 整合包安装入门：从备份、依赖到加载顺序的通用流程</title>
+<meta name="description" content="适用于多种游戏的 MOD 整合包安装通用流程：备份、依赖检查、加载顺序与测试方法，并说明 i社游戏模组的特殊之处。">
+<link rel="canonical" href="https://wailianbot1.github.io/quanjingpai-com/">
+<meta property="og:title" content="MOD 整合包安装入门：从备份、依赖到加载顺序的通用流程">
+<meta property="og:description" content="适用于多种游戏的 MOD 整合包安装通用流程：备份、依赖检查、加载顺序与测试方法，并说明 i社游戏模组的特殊之处。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wailianbot1.github.io/quanjingpai-com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MOD 整合包安装入门：从备份、依赖到加载顺序的通用流程", "description": "适用于多种游戏的 MOD 整合包安装通用流程：备份、依赖检查、加载顺序与测试方法，并说明 i社游戏模组的特殊之处。", "inLanguage": "zh-CN", "mainEntityOfPage": "https://wailianbot1.github.io/quanjingpai-com/", "author": {"@type": "Organization", "name": "游戏资料笔记"}, "datePublished": "2026-12-09"}</script>
+<style>
+body{margin:0;background:#fcf3f7;color:#222;font:16px/1.85 "Noto Serif SC","Songti SC",serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px;background:#fff;min-height:100vh;box-shadow:0 0 20px rgba(0,0,0,.05)}
+h1{font-size:1.6rem;line-height:1.4;color:#9d2f5a;margin:.4em 0 .6em}
+h2{font-size:1.2rem;border-left:4px solid #9d2f5a;padding-left:10px;margin:1.6em 0 .6em}
+a{color:#9d2f5a} table{border-collapse:collapse;width:100%;margin:1em 0} th,td{border:1px solid #ddd;padding:8px 10px;text-align:left} th{background:#fcf3f7}
+dt{font-weight:bold;margin-top:.8em} dd{margin:.2em 0 0 1em}
+.nav{font-size:.9rem;color:#777} footer{margin-top:2.5em;padding-top:1em;border-top:1px solid #eee;font-size:.85rem;color:#777}
+</style>
+</head>
+<body>
+<main>
+<div class="nav"><a href="https://wailianbot1.github.io/">资料笔记目录</a> › 游戏资料</div>
+<article>
+<h1>MOD 整合包安装通用流程</h1>
+<p>不论是上古卷轴、辐射还是 i社游戏，装 MOD 的底层逻辑都相似：先备份，再检查依赖，按顺序加载，逐步测试。把这个流程吃透，换游戏时也能举一反三。</p>
+<h2>第一步：备份</h2>
+<p>在做任何改动之前，把游戏目录和存档完整复制一份。这个习惯，会在你某一天遇到无法启动的问题时救你一命。</p>
+<h2>第二步：检查依赖</h2>
+<ul><li>脚本扩展、加载器、运行库是否齐全。</li><li>游戏本体版本与 MOD 要求是否匹配。</li><li>需要的前置 MOD 是否已经安装。</li></ul>
+<h2>第三步：确定加载顺序</h2>
+<p>多数 MOD 管理器都会提供加载顺序列表。基础类放在前面，覆盖类放在后面。出现冲突时，以后加载的为准。</p>
+<h2>第四步：分批测试</h2>
+<ol><li>每装一批就启动一次游戏。</li><li>检查主菜单与存档读取是否正常。</li><li>出问题立刻回退这一批。</li></ol>
+<h2>i社游戏模组的特殊之处</h2>
+<table><thead><tr><th>项目</th><th>通用 MOD</th><th>i社游戏</th></tr></thead><tbody><tr><td>加载器</td><td>各游戏专用</td><td>BepInEx 为主</td></tr><tr><td>素材形式</td><td>插件与资源文件</td><td>人物卡与资源包</td></tr><tr><td>顺序要求</td><td>较严格</td><td>相对宽松</td></tr></tbody></table>
+<h2>常见翻车点</h2>
+<p>在已有存档里中途加入或移除大型 MOD，是最常见的翻车原因。建议新开存档测试，确认稳定后再用于主存档。</p>
+<p>完整教程见 <a href="https://quanjingpai.com/guide/">安装教程</a>，LZBU 模组部落主页在 <a href="https://quanjingpai.com/">LZBU 模组部落</a>，i社游戏资料集合见 <a href="https://illusiong.com/">illusiong.com</a>。</p>
+<h2>补充：写一份自己的清单</h2>
+<p>把你常用的 MOD、版本号、加载顺序写成一份清单保存下来。当你重装系统或换电脑时，只需按清单还原即可，不必再花几个小时重新摸索，这是老玩家最看重的一个习惯。</p>
+</article>
+<footer>本页为玩家整理的游戏资料笔记，内容仅供参考，更新于 2026-12-09。 <a href="https://wailianbot1.github.io/">返回目录</a></footer>
+</main>
+</body>
+</html>
