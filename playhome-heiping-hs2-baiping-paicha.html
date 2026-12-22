@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayHome 黑屏、无法开始新游戏与 HS2 白屏进不去：PC 版启动故障排查对照</title>
+<meta name="description" content="PlayHome 黑屏、无法开始新游戏与 HS2 白屏进不去：PC 版启动故障排查对照">
+<link rel="canonical" href="https://wailianbot1.github.io/quanjingpai-com/playhome-heiping-hs2-baiping-paicha.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/quanjingpai-com/">资料笔记</a></p>
+<h1>PlayHome 黑屏、无法开始新游戏与 HS2 白屏进不去：PC 版启动故障排查对照</h1>
+<p>说明：本文为玩家整理的 PC 游戏运行与排错笔记，与 ILLUSION、ILLGAMES 无隶属关系。PlayHome 和 HS2（Honey Select 2）都只有 Windows PC 版，没有手机版；本文不提供任何第三方安装包或网盘下载链接。</p>
+<p>启动阶段的故障是老玩家和新玩家都会遇到的问题。PlayHome 这边常见的说法是「黑屏怎么回事」「老是未响应」「无法开始新游戏」「新游戏没反应」；HS2 这边则常见「hs2黑屏进不去」「hs2打不开白屏」「HS2运行后一直是白屏」「hs2白屏但是有声音」「hs2一打开unity就闪退」。这些现象看起来不一样，背后的原因却有不少重合。下面按检查顺序整理，并分别说明两款作品的侧重点。</p>
+<h2>一、通用检查：路径、权限与杀毒软件</h2>
+<ol><li><strong>路径</strong>：把游戏放到磁盘根目录下的纯英文短路径，例如 D:\PH\ 或 D:\HS2\。中文路径、特殊符号和过深的目录层级，都可能导致资源读取失败。</li><li><strong>权限</strong>：不要装在 C:\Program Files 这类需要管理员写入权限的目录，否则配置和存档写不进去，启动时可能卡住。</li><li><strong>杀毒软件</strong>：插件框架常用的 winhttp.dll 容易被误判隔离。查看隔离区，确认来源后恢复文件，并把游戏目录加入信任列表。</li><li><strong>解压完整</strong>：整合包体积大，解压中断会缺少文件。解压前确认磁盘空间足够，解压后核对文件数量。</li></ol>
+<h2>二、PlayHome：黑屏、打开没反应、无法开始新游戏</h2>
+<p>PlayHome 的黑屏通常分三种：</p>
+<ul><li><strong>启动后黑屏但有声音</strong>：多与显卡渲染或分辨率有关。双显卡笔记本把主程序指定为高性能独立显卡；在启动器里改成窗口化，降低分辨率后再试。</li><li><strong>双击后没有反应、老是未响应</strong>：先看任务管理器里进程是否还在读写。如果长时间没有任何活动，结束进程，按第一部分检查路径和杀毒软件，再补齐运行库。</li><li><strong>能进主菜单，但点新游戏没反应或无法开始新游戏</strong>：可能是存档目录写入失败、配置文件损坏，或者新加入的人物卡、扩展资源冲突。先备份，再把最近加入的文件移走测试；必要时把配置文件改名，让游戏重新生成默认配置。</li></ul>
+<p>PlayHome 的配置门槛、黑屏现象对照与排查顺序，见 <a href="https://quanjingpai.com/illusion/playhome-heiping-peizhi/?utm_source=github">PlayHome 黑屏与配置要求</a>。</p>
+<h2>三、HS2：白屏进不去、白屏有声音、一直白屏转圈</h2>
+<p>HS2 的白屏多发生在启动和进入场景时：</p>
+<ul><li><strong>运行后一直是白屏</strong>：先确认内存是否足够。原版建议 8GB 以上，装了整合包和大量 MOD 后建议 16GB 以上。内存不足时，系统频繁读写虚拟内存，白屏时间会明显拉长。</li><li><strong>白屏但是有声音</strong>：说明程序仍在运行，多半卡在画面输出。更新显卡驱动，检查分辨率和全屏设置。</li><li><strong>一打开就闪退</strong>：常见于运行库缺失或插件冲突。补齐 Visual C++ 运行库和旧版 DirectX 组件；如果装过插件，查看 BepInEx\LogOutput.log 的最后几行。</li><li><strong>白屏后界面是英文或日文</strong>：这是语言设置或汉化问题，和白屏分开处理。</li></ul>
+<h2>四、HS2 汉化：Steam 版和日版要分开看</h2>
+<p>Steam 版 HoneySelect2 Libido DX 的商店语言列表包含简体中文，通常在游戏设置里切换语言即可，不需要另外装汉化补丁。日版才需要汉化补丁或整合包，而且补丁要与游戏版本对应。搜索里常见的「hs2汉化补丁放什么位置」，答案是：插件类文件放在 BepInEx\plugins，服装、发型等资源包放在 mods 文件夹，汉化补丁本身以补丁说明为准。</p>
+<p>不要在整合包上再叠加别的汉化补丁或 HF Patch，重复覆盖容易让汉化失效，甚至导致启动白屏。详细步骤见 <a href="https://quanjingpai.com/illusion/hs2-hanhua-buding/?utm_source=github">HS2 汉化补丁怎么装</a>。</p>
+<h2>五、插件框架：BepInEx 版本要对应</h2>
+<p>HS2 使用 BepInEx 5，Room Girl、HoneyCome 使用 BepInEx 6，两代框架的插件不能混用。判断框架是否加载成功，可以看游戏根目录有没有 winhttp.dll、doorstop_config.ini 和 BepInEx 文件夹，以及启动后是否生成 LogOutput.log。框架说明见 <a href="https://quanjingpai.com/illusion/bepinex-hfpatch/?utm_source=github">BepInEx 与 HF Patch</a>。</p>
+<h2>六、排查顺序小结</h2>
+<ol><li>路径、权限、杀毒软件。</li><li>运行库与显卡驱动。</li><li>内存、硬盘与分辨率设置。</li><li>最近加入的人物卡、MOD 和插件。</li><li>汉化与语言设置。</li></ol>
+<p>按这个顺序逐项排除，大多数黑屏、白屏和未响应问题都能找到原因。如果是其他形式的打不开或闪退，可参考 <a href="https://quanjingpai.com/illusion/dakaibuliao/?utm_source=github">打不开、闪退排查</a>。</p>
+<h2>常见问题</h2>
+<p><strong>PlayHome 黑屏最简单的处理方法是什么？</strong> 先改成窗口化并降低分辨率，确认使用独立显卡，再检查路径和杀毒软件。</p>
+<p><strong>HS2 白屏要等多久？</strong> 首次启动或刚装大量 MOD 时等待一两分钟并不罕见；如果进程长时间没有任何读写，就属于卡住，需要按上面的顺序排查。</p>
+<p><strong>PlayHome 和 HS2 有手机版吗？</strong> 没有，两者都只有 Windows PC 版。</p>
+<p>更多 i社作品资料和专题索引见 <a href="https://quanjingpai.com/?utm_source=github">LZBU模组部落首页</a> 与 <a href="https://quanjingpai.com/topics/?utm_source=github">热门专题索引</a>。想找整合包、汉化和玩家交流，可以前往 <a href="https://illusiong.com/?utm_source=github">illusiong.com</a>。</p>
+</body>
+</html>
