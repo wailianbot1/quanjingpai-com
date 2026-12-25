@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BepInEx 日志在哪里、安装后进不去游戏怎么办？附 HS2 与 AI少女 插件不生效排查</title>
+<meta name="description" content="BepInEx 日志在哪里、安装后进不去游戏怎么办？附 HS2 与 AI少女 插件不生效排查">
+<link rel="canonical" href="https://wailianbot1.github.io/quanjingpai-com/bepinex-rizhi-anzhuang-jinbuqu.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/quanjingpai-com/">资料笔记</a></p>
+<h1>BepInEx 日志在哪里、安装后进不去游戏怎么办？附 HS2 与 AI少女 插件不生效排查</h1>
+<blockquote>
+<p>声明：本文为 PC 游戏模组与故障排查笔记，与 ILLUSION、ILLGAMES 无隶属关系。HS2、AI少女、PlayHome 仅支持 Windows PC 平台，没有手机版；本文不提供任何第三方网盘或下载链接。</p>
+</blockquote>
+<p>最近在搜索联想里，「bepinex日志在哪里」「bepinex日志窗口」「bepinex安装后进不去游戏」「BepInEx插件安装位置」「bepinex怎么使用」这几个词反复出现。BepInEx 是 HS2、AI少女、PlayHome 等 PC 作品常用的插件框架，很多汉化、修复和功能插件都依赖它。插件出问题时，日志往往是最快找到原因的地方；而装完 BepInEx 后游戏进不去，多数也能从日志和文件位置上看出线索。本文按「先找日志，再看安装位置，然后排查进不去游戏，最后处理插件不生效」的顺序整理。</p>
+<h2>一、BepInEx 日志在哪里</h2>
+<p>BepInEx 启动后，会把框架版本、加载了哪些插件、哪些插件报错等信息写进日志文件。默认情况下，日志文件是游戏目录下的：</p>
+<p><code>BepInEx\LogOutput.log</code></p>
+<p>查找步骤：</p>
+<ol>
+<li><strong>打开游戏安装目录。</strong> 通过桌面快捷方式启动的，可以右键快捷方式选择「打开文件所在的位置」；Steam 版可以在库里右键游戏，选择「管理」里的「浏览本地文件」。</li>
+<li><strong>进入 <code>BepInEx</code> 文件夹。</strong> 它通常和游戏主程序在同一层。</li>
+<li><strong>找到 <code>LogOutput.log</code>。</strong> 用记事本或其他文本编辑器打开即可。</li>
+<li><strong>确认日志是最新的。</strong> 看文件的修改时间是否是最近一次启动游戏的时间。如果时间很旧，说明这次启动时框架可能没有挂载，日志没有更新。</li>
+</ol>
+<p>如果 <code>BepInEx</code> 文件夹里根本没有 <code>LogOutput.log</code>，通常说明 BepInEx 没有成功加载。这时先检查游戏目录下有没有 <code>winhttp.dll</code> 和 <code>doorstop_config.ini</code>，以及杀毒软件是否把它们隔离了。</p>
+<h2>二、日志窗口和日志内容怎么看</h2>
+<p>有些玩家习惯看「bepinex日志窗口」，也就是游戏启动时弹出的控制台窗口。这个窗口是否显示，取决于 BepInEx 配置文件 <code>BepInEx\config\BepInEx.cfg</code> 里的日志设置。窗口没有弹出来并不代表日志没有生成，<code>LogOutput.log</code> 文件里同样会记录内容。</p>
+<p>看日志时，可以重点关注：</p>
+<ul>
+<li><strong>开头部分。</strong> 是否有 BepInEx 的版本号和游戏进程信息。有，说明框架已经挂载。</li>
+<li><strong>插件加载列表。</strong> 中间部分会列出加载的插件名称和版本。自己刚装的插件如果不在列表里，说明它没有被加载。</li>
+<li><strong>错误和警告。</strong> 带有 Error、Warning 字样的行，通常会指出哪个插件加载失败、缺少哪个依赖，或者哪个文件读取出错。</li>
+<li><strong>最后几行。</strong> 如果游戏闪退或卡住，日志最后记录的内容往往和出问题的环节有关。</li>
+</ul>
+<p>把日志里的报错信息记下来，再对照插件说明检查版本和依赖，比盲目重装要快得多。</p>
+<h2>三、BepInEx 插件安装位置</h2>
+<p>搜索联想里的「BepInEx插件安装位置」，对应的一般是下面两个位置：</p>
+<ul>
+<li><strong>插件文件（<code>.dll</code>）</strong>：放在 <code>BepInEx\plugins</code> 文件夹里，可以按插件再建子文件夹。</li>
+<li><strong>插件的配置文件</strong>：插件第一次运行后，通常会在 <code>BepInEx\config</code> 里生成对应的配置文件。</li>
+<li><strong>资源类 MOD（如 <code>zipmod</code>）</strong>：不属于插件，一般放在游戏目录下的 <code>mods</code> 文件夹里，而不是 <code>plugins</code>。</li>
+</ul>
+<p>常见错误包括：把插件放在了 <code>BepInEx</code> 根目录或游戏根目录；插件还在压缩包里没有解压；把 <code>.dll</code> 放进了 <code>mods</code>；或者同一个插件装了两个版本，分别在不同的子文件夹里。</p>
+<p>BepInEx 与 HF Patch 的版本区别和安装顺序，可以看 <a href="https://quanjingpai.com/illusion/bepinex-hfpatch/?utm_source=github">BepInEx 与 HF Patch 说明</a>。</p>
+<h2>四、BepInEx 安装后进不去游戏</h2>
+<p>「bepinex安装后进不去游戏」可能表现为双击后没有反应、闪退、黑屏或白屏。可以按下面的顺序排查：</p>
+<ol>
+<li><strong>先确认不装框架时游戏能否启动。</strong> 如果游戏本身就打不开，问题可能不在 BepInEx，而是路径、运行库或显卡驱动。</li>
+<li><strong>检查框架文件是否完整。</strong> 确认 <code>winhttp.dll</code>、<code>doorstop_config.ini</code> 和 <code>BepInEx</code> 文件夹都在游戏目录下，并且和游戏主程序在同一层。</li>
+<li><strong>检查版本是否对应。</strong> BepInEx 有不同的主版本，插件也可能要求特定版本。框架版本和插件要求不一致时，可能导致启动失败。</li>
+<li><strong>检查杀毒软件。</strong> <code>winhttp.dll</code> 有时会被误报隔离。到隔离区查看，确认来源可信后恢复，并把游戏目录加入信任。</li>
+<li><strong>检查路径。</strong> 游戏装在 <code>Program Files</code> 或带中文、特殊字符的深层目录里时，可能出现权限或读取问题。建议放到纯英文短路径，例如 <code>D:\Games\HS2</code>。</li>
+<li><strong>逐个排除插件。</strong> 如果框架本身能加载，但加上插件后进不去，可以把 <code>BepInEx\plugins</code> 里最近新增的插件移到游戏目录之外，再启动测试，找出引起问题的那个。</li>
+</ol>
+<p>每次改动前，建议先把 <code>BepInEx</code> 文件夹整体备份一份，出问题时可以恢复。</p>
+<h2>五、HS2：插件不生效、汉化异常</h2>
+<p>HS2 上插件不生效，常见表现是汉化没有生效、界面文字异常，或者某个功能插件没有反应。可以先看 <code>LogOutput.log</code> 里这个插件是否被加载，再检查插件版本是否和游戏版本对应。HS2 汉化补丁的放置位置和文字异常排查，见 <a href="https://quanjingpai.com/illusion/hs2-hanhua-buding/?utm_source=github">HS2 汉化补丁排查</a>。</p>
+<p>如果 HS2 在加载插件后一直白屏或卡在加载，也可以先移出最近新增的插件，再看日志里最后的记录。</p>
+<h2>六、AI少女：启动白屏与插件冲突</h2>
+<p>AI少女启动白屏、进游戏白屏时，除了路径、运行库和显卡驱动，插件冲突也是常见原因之一。可以先看日志里有没有插件报错，再逐个移出最近新增的插件测试。完整的白屏排查顺序见 <a href="https://quanjingpai.com/illusion/ai-shoujo-baiping/?utm_source=github">AI少女白屏排查</a>；电脑配置是否满足要求，见 <a href="https://quanjingpai.com/illusion/ai-shoujo-peizhi-yaoqiu/?utm_source=github">AI少女配置要求</a>。</p>
+<h2>七、PlayHome：黑屏、打开没反应</h2>
+<p>PlayHome 常见的是黑屏、打开没反应或一直未响应。如果是在安装 BepInEx 或插件之后才出现的，同样可以先看日志，再移出最近新增的插件。PlayHome 的黑屏排查顺序和配置判断，见 <a href="https://quanjingpai.com/illusion/playhome-heiping-peizhi/?utm_source=github">PlayHome 黑屏与配置排查</a>。游戏打不开、闪退的通用排查，见 <a href="https://quanjingpai.com/illusion/dakaibuliao/?utm_source=github">游戏打不开排查</a>。</p>
+<h2>八、小结</h2>
+<p>BepInEx 的日志默认在游戏目录下的 <code>BepInEx\LogOutput.log</code>，找不到或修改时间很旧时，先确认框架是否挂载。插件 <code>.dll</code> 放在 <code>BepInEx\plugins</code>，资源类 MOD 放在 <code>mods</code>。安装后进不去游戏，依次检查游戏本身能否启动、框架文件是否完整、版本是否对应、杀毒软件是否隔离、路径是否合适，再逐个排除插件。养成改动前备份 <code>BepInEx</code> 文件夹的习惯，排查时会省很多时间。</p>
+<p>更多同系列 PC 作品资料与分类索引，见 <a href="https://quanjingpai.com/?utm_source=github">全景派资料站</a> 和 <a href="https://quanjingpai.com/topics/?utm_source=github">专题分类</a>；游戏入口见 <a href="https://illusiong.com/?utm_source=github">illusiong 游戏导航</a>。</p>
+</body>
+</html>
