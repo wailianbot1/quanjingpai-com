@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BepInEx 怎么打开控制台？附控制台不显示、日志在哪里与插件报错查看方法</title>
+<meta name="description" content="BepInEx 怎么打开控制台？附控制台不显示、日志在哪里与插件报错查看方法">
+<link rel="canonical" href="https://wailianbot1.github.io/quanjingpai-com/bepinex-kongzhitai-dakai.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/quanjingpai-com/">资料笔记</a></p>
+<h1>BepInEx 怎么打开控制台？附控制台不显示、日志在哪里与插件报错查看方法</h1>
+<p>声明：本文为 PC 游戏模组与故障排查笔记，与 ILLUSION、ILLGAMES 无隶属关系。HS2、AI少女、PlayHome 仅支持 Windows PC 平台，没有手机版；本文不提供任何第三方网盘或下载链接。</p>
+<p>搜索联想里，「BepInEx怎么打开控制台」「bepinex无法启动怎么解决」「bepinex怎么使用」「BepInEx是怎么加载模组的」「BepInEX安装后如何启用Mod」出现得比较频繁。控制台窗口能直接看到插件有没有加载、哪一个插件报错，是排查 HS2、AI少女、PlayHome 插件问题最直接的入口。本文按「先确认装好，再打开控制台，然后看日志文件，最后根据报错处理」的顺序整理。</p>
+<h2>一、先确认 BepInEx 已经装好</h2>
+<p>控制台只有在 BepInEx 正常加载时才会出现。先看游戏目录：</p>
+<ol><li>游戏主程序旁边应该有 <code>BepInEx</code> 文件夹，以及 <code>winhttp.dll</code>、<code>doorstop_config.ini</code> 这类引导文件。</li><li><code>BepInEx</code> 文件夹里通常有 <code>core</code>、<code>config</code>、<code>plugins</code> 几个子目录。第一次成功启动后，还会生成 <code>LogOutput.log</code>。</li><li>如果没有这些文件，说明框架还没有装好，或者解压时多套了一层目录。先确认文件在包含主程序的那一层。</li></ol>
+<p>框架和补丁的基础说明，见 <a href="https://quanjingpai.com/illusion/bepinex-hfpatch/?utm_source=github">BepInEx 与 HF Patch</a>。</p>
+<h2>二、怎么打开控制台</h2>
+<p>BepInEx 5 的控制台默认不一定显示，需要在配置里打开：</p>
+<ol><li>先启动一次游戏再关闭，让 BepInEx 生成配置文件。</li><li>打开 <code>BepInEx\config\BepInEx.cfg</code>，用记事本即可。</li><li>找到 <code>[Logging.Console]</code> 这一段，把 <code>Enabled</code> 改成 <code>true</code>。如果有 <code>[Logging]</code> 下的控制台相关开关，也一并确认。</li><li>保存文件，重新启动游戏。正常情况下会多出一个黑色的控制台窗口，里面滚动显示插件加载信息。</li></ol>
+<p>不同版本的配置项名称可能略有差别，以你手上文件里的实际内容为准。修改前先复制一份配置文件备份。</p>
+<h2>三、控制台不显示时怎么查</h2>
+<ul><li><strong>配置没有保存成功。</strong> 有些编辑器保存时会改变文件编码或文件名，确认文件仍然叫 <code>BepInEx.cfg</code>。</li><li><strong>游戏没有通过 BepInEx 启动。</strong> 如果目录里缺少引导文件，游戏会直接启动，不会加载插件，也就没有控制台。</li><li><strong>控制台被其他窗口挡住。</strong> 全屏模式下控制台可能在游戏窗口后面。改成窗口模式，或者用 Alt+Tab 切换查看。</li><li><strong>杀毒软件拦截了引导文件。</strong> 打开隔离区查看，有被隔离的 dll 就恢复并加入信任。</li></ul>
+<h2>四、不开控制台也能看日志</h2>
+<p>即使不打开控制台，BepInEx 也会把同样的信息写进 <code>BepInEx\LogOutput.log</code>。用记事本打开后：</p>
+<ul><li>开头几行是 BepInEx 版本和游戏名称，能确认框架确实加载了。</li><li>中间是各个插件的加载记录，插件名称后面通常跟着版本号。</li><li>出现 <code>Error</code>、<code>Exception</code> 的行，就是排查重点。记下出错的插件名称。</li></ul>
+<p>日志文件的位置和安装后进不去游戏的排查，也可以对照站内相关说明。</p>
+<h2>五、根据报错处理插件</h2>
+<ol><li><strong>插件没有出现在加载列表里。</strong> 检查插件是否放在 <code>BepInEx\plugins</code>，有没有多套文件夹，以及是否对应 BepInEx 5。</li><li><strong>某个插件报错。</strong> 先把它移到临时文件夹，再启动游戏。如果报错消失，说明问题和这个插件有关。</li><li><strong>多个插件互相依赖。</strong> 缺少前置插件时，依赖它的插件会加载失败。按插件说明补齐前置。</li><li><strong>改完配置后异常。</strong> 删除对应插件在 <code>BepInEx\config</code> 里的配置文件，让它重新生成默认设置。操作前先备份。</li></ol>
+<p>HS2 汉化后显示异常或打不开，见 <a href="https://quanjingpai.com/illusion/hs2-hanhua-buding/?utm_source=github">HS2 汉化补丁安装与排查</a>；AI少女启动白屏见 <a href="https://quanjingpai.com/illusion/ai-shoujo-baiping/?utm_source=github">AI少女白屏排查</a>；配置是否够用见 <a href="https://quanjingpai.com/illusion/ai-shoujo-peizhi-yaoqiu/?utm_source=github">AI少女配置要求</a>。</p>
+<h2>六、和其他启动问题的关系</h2>
+<p>如果问题不是插件，而是游戏黑屏、打开没反应，可以看 <a href="https://quanjingpai.com/illusion/playhome-heiping-peizhi/?utm_source=github">PlayHome 黑屏与配置排查</a>。更多打不开、闪退的通用检查项，见 <a href="https://quanjingpai.com/illusion/dakaibuliao/?utm_source=github">PC 作品打不开排查清单</a>。</p>
+<h2>七、小结</h2>
+<p>打开 BepInEx 控制台，先确认框架文件齐全，再在 <code>BepInEx.cfg</code> 里打开控制台开关并重启游戏。控制台不显示时，检查配置是否保存、引导文件是否被拦截、窗口是否被挡住。不开控制台也可以直接看 <code>LogOutput.log</code>。看到报错后，先移走最近新装的插件，再逐个加回，能比较快地找到冲突来源。</p>
+<p>更多同系列 PC 作品资料与分类索引，见 <a href="https://quanjingpai.com/?utm_source=github">全景派资料站</a> 和 <a href="https://quanjingpai.com/topics/?utm_source=github">专题分类</a>；游戏入口见 <a href="https://illusiong.com/?utm_source=github">illusiong 游戏导航</a>。</p>
+</body>
+</html>
