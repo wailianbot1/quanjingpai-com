@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BepInEx 怎么卸载？附保留存档、停用插件与重新安装步骤</title>
+<meta name="description" content="BepInEx 怎么卸载？附保留存档、停用插件与重新安装步骤">
+<link rel="canonical" href="https://wailianbot1.github.io/quanjingpai-com/bepinex-xiezai-chongxin-anzhuang.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/quanjingpai-com/">资料笔记</a></p>
+<h1>BepInEx 怎么卸载？附保留存档、停用插件与重新安装步骤</h1>
+<blockquote>
+<p>声明：本文为 PC 游戏模组与故障排查笔记，与 ILLUSION、ILLGAMES 无隶属关系。HS2、AI少女、PlayHome 仅限 PC 端运行，没有手机版。</p>
+</blockquote>
+<p>想测试游戏原本能不能正常运行，或者准备更换 BepInEx 版本时，需要先停用或移除现有框架。BepInEx 通常是直接解压到游戏目录的，Windows 的应用列表里往往找不到单独的卸载项。比较稳妥的做法是先备份，再把相关文件移走，确认游戏正常后再决定是否清理。</p>
+<h2>一、操作前先备份</h2>
+<p>完全退出游戏，打开任务管理器确认游戏进程已经结束。然后找到包含游戏主程序的目录，也就是能看到 <strong>BepInEx</strong> 文件夹的那一层。</p>
+<p>在游戏目录之外新建一个备份文件夹，复制以下内容：</p><ul><li>游戏的 <strong>UserData</strong> 文件夹，以及其他存放存档、人物卡的目录。</li><li><strong>BepInEx</strong> 文件夹，尤其是其中的 <strong>config</strong>、<strong>plugins</strong> 和 <strong>patchers</strong>。</li><li>游戏根目录下随 BepInEx 一起放入的引导文件。</li></ul>
+<p>整合包可能把存档放在不同位置。不确定时，可以先复制整个游戏目录，或者至少按修改时间检查最近更新的存档文件。</p>
+<h2>二、只想临时停用，可以先关闭引导</h2>
+<p>如果只是想判断故障是否由插件引起，不必马上卸载。BepInEx 5 的 Mono 版本通常在游戏根目录有 <strong>doorstop_config.ini</strong>。用记事本打开前先备份，再查看其中的 <strong>enabled</strong> 项，把它改为 <strong>false</strong>，保存后启动游戏。</p>
+<p>不同 BepInEx 版本的引导配置名称和格式可能不同。如果文件里没有这一项，不要随意添加或删除其他内容，改用下一节的移动方法。测试结束后，把配置恢复原样即可重新启用。</p>
+<h2>三、手动移除 BepInEx 文件</h2><ol><li>打开游戏根目录，显示文件扩展名，避免认错文件。</li><li>把 <strong>BepInEx</strong> 文件夹整体移动到刚才的备份位置。</li><li>移动随框架安装的引导文件。常见的 Mono 版本使用 <strong>winhttp.dll</strong> 和 <strong>doorstop_config.ini</strong>；其他版本可能使用不同名称的引导文件。</li><li>启动游戏，检查能否进入主菜单。</li></ol>
+<p>只移动能够确认属于 BepInEx 的文件。游戏根目录里的其他 DLL 可能来自画面增强工具或游戏本身，不能看到 DLL 就全部删除。如果保留了当初解压 BepInEx 的压缩包，可以对照压缩包内的文件清单逐项核对。</p>
+<h2>四、卸载后游戏仍然异常怎么办</h2>
+<p>有些 MOD 会把资源放进 <strong>mods</strong> 或其他游戏目录，移除 BepInEx 并不会自动移除这些资源。还有些整合包在安装时替换过游戏文件。此时可以继续把最近新增的资源移到备份位置测试。</p>
+<p>Steam 版可以使用验证游戏文件完整性的功能，恢复缺失或被改动的游戏文件。验证前仍要备份存档。若游戏原本就无法启动，可参考 <a href="https://quanjingpai.com/illusion/dakaibuliao/?utm_source=github">PC 作品打不开排查清单</a>。</p>
+<h2>五、需要重新安装时怎么做</h2>
+<p>确认游戏版本、运行类型以及 32 位或 64 位架构，再选择匹配的 BepInEx。BepInEx 5 和 BepInEx 6 的插件不一定通用，不要把旧插件一次性全部放回。</p>
+<p>先只安装框架并启动一次，确认生成了日志，再关闭游戏。之后分批恢复插件，每恢复一批就启动测试。旧配置可以在确认新环境稳定后再按需恢复。安装目录和插件位置见 <a href="https://quanjingpai.com/illusion/bepinex-hfpatch/?utm_source=github">BepInEx 与 HF Patch</a>。</p>
+<p>依赖 BepInEx 的汉化补丁，在框架移除后也会停止工作。HS2 重新安装汉化后若显示异常，可看 <a href="https://quanjingpai.com/illusion/hs2-hanhua-buding/?utm_source=github">HS2 汉化补丁排查</a>。</p>
+<h2>六、相关故障排查</h2><ul><li><a href="https://quanjingpai.com/illusion/ai-shoujo-baiping/?utm_source=github">AI少女白屏排查</a></li><li><a href="https://quanjingpai.com/illusion/ai-shoujo-peizhi-yaoqiu/?utm_source=github">AI少女配置要求</a></li><li><a href="https://quanjingpai.com/illusion/playhome-heiping-peizhi/?utm_source=github">PlayHome 黑屏与配置排查</a></li><li><a href="https://quanjingpai.com/faq/?utm_source=github">MOD 常见问题</a></li></ul>
+<p>确认游戏和存档都正常、并且已经不需要旧插件之后，再清理备份。更多 PC 游戏模组资料见 <a href="https://quanjingpai.com/?utm_source=github">LZBU模组部落首页</a>，游戏入口见 <a href="https://illusiong.com/?utm_source=github">illusiong 游戏导航</a>。</p>
+</body>
+</html>
